@@ -1,5 +1,7 @@
 Context Stats provides its statistics lists through a read-only external API, so apps that use neither the web UI nor Jivelite can use them as well. The API is available since **Context Stats 1.1.6**.
 
+See also: [all plugins with an external API](https://github.com/AF-1/sobras/wiki/External-API-Overview)
+
 ## Basics
 
 - The API is a set of LMS queries. It works over the JSON-RPC interface (`/jsonrpc.js`, default port 9000).
