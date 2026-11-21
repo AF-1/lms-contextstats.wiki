@@ -92,9 +92,12 @@ Fields without a value are omitted. Ratings are on a 0-100 scale for all list ty
 | `artwork_id` | Cover artwork ID (see Artwork) |
 | `year` | Year, omitted if unknown |
 | `rating` | Rating (0-100) |
-| `play_count` | Play count |
+| `play_count` | Play count<sup>1</sup> |
 | `skip_count`, `dpsv` | Skip count and dynamic played/skipped value. Only if APC is enabled |
 | `prev_rating`, `last_rated` | Only for the lists *Rating Changed*, *Rating Raised* and *Rating Lowered* (Ratings Light) |
+| `last_played` | Time of the last play (Unix time in seconds). Omitted if never played<sup>1</sup> |
+| `added` | Time the track was added to the library (Unix time in seconds) |
+| `last_skipped` | Time of the last skip (Unix time in seconds). Omitted if never skipped. Only if APC is enabled |
 
 <br>
 
@@ -107,8 +110,11 @@ Fields without a value are omitted. Ratings are on a 0-100 scale for all list ty
 | `artwork_id` | Cover artwork ID (see Artwork) |
 | `year` | Year, omitted if unknown |
 | `avg_rating`, `total_rating` | Average and total rating of the album tracks (0-100) |
-| `avg_play_count`, `total_play_count` | Average and total play count |
+| `avg_play_count`, `total_play_count` | Average and total play count<sup>1</sup> |
 | `avg_skip_count`, `total_skip_count`, `avg_dpsv` | Only if APC is enabled |
+| `last_played` | Most recent play time of the album tracks (Unix time in seconds). Omitted if never played<sup>1</sup> |
+| `added` | Most recent added time of the album tracks (Unix time in seconds) |
+| `last_skipped` | Most recent skip time of the album tracks (Unix time in seconds). Omitted if never skipped. Only if APC is enabled |
 
 <br>
 
@@ -119,8 +125,11 @@ Fields without a value are omitted. Ratings are on a 0-100 scale for all list ty
 | `id`, `name` | Artist ID and name |
 | `portrait_id` | Artist picture ID (see Artwork). Only if the server supports artist pictures and they are enabled |
 | `avg_rating`, `total_rating` | Average and total rating of the artist tracks (0-100) |
-| `avg_play_count`, `total_play_count` | Average and total play count |
+| `avg_play_count`, `total_play_count` | Average and total play count<sup>1</sup> |
 | `avg_skip_count`, `total_skip_count`, `avg_dpsv` | Only if APC is enabled |
+| `last_played` | Most recent play time of the artist tracks (Unix time in seconds). Omitted if never played<sup>1</sup> |
+| `added` | Most recent added time of the artist tracks (Unix time in seconds) |
+| `last_skipped` | Most recent skip time of the artist tracks (Unix time in seconds). Omitted if never skipped. Only if APC is enabled |
 
 <br>
 
@@ -186,4 +195,8 @@ curl -s -X POST http://127.0.0.1:9000/jsonrpc.js -d '{"id":1,"method":"slim.requ
 ```bash
 curl -s -X POST http://127.0.0.1:9000/jsonrpc.js -d '{"id":1,"method":"slim.request","params":["aa:bb:cc:dd:ee:ff",["contextstats","items",0,50,"listtype:albums","list:NeverPlayed"]]}'
 ```
+<br>
+<hr>
+<sup>1</sup> Values come from APC if APC is enabled and Context Stats is set to use APC values, otherwise from LMS.
+
 <br>
