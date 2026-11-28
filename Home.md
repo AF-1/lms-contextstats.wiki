@@ -1,4 +1,4 @@
-# Alternative Play Count Wiki
+# Context Stats Wiki
 <br>
 
 ## [External API](https://github.com/AF-1/lms-contextstats/wiki/External-API)
